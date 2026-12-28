@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>ParkAssist Italia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px #00000020;
+            text-align: center;
+        }
+
+        .header {
+            background: #0072B2;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            font-size: 65px;
+        }
+
+        h1 {
+            margin: 10px 0;
+        }
+
+        .content {
+            padding: 30px 25px;
+            color: #333;
+        }
+
+        .status {
+            font-size: 65px;
+            color: #218739;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: #f5f5f5;
+            padding: 20px;
+            color: #555;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="header">
+        <div class="logo">&#9855;</div>
+        <h1>ParkAssist Italia</h1>
+        Parcheggi accessibili
+    </div>
+
+    <div class="content">
+        <div class="status" id="status">&#8505;</div>
+
+        <h2 id="titolo">Benvenuto in ParkAssist</h2>
+
+        <p id="messaggio">
+            Se hai appena confermato il tuo indirizzo
+            email, torna nell'applicazione ParkAssist
+            ed effettua il login.
+        </p>
+
+        <p id="istruzioni">
+            Grazie per contribuire a una mobilità
+            più accessibile.
+        </p>
+    </div>
+
+    <div class="footer">
+        ParkAssist Italia<br>
+        Insieme per una mobilità più accessibile.
+    </div>
+
+</div>
+
+<script>
+    const query = new URLSearchParams(
+        window.location.search
+    );
+
+    const hash = new URLSearchParams(
+        window.location.hash.substring(1)
+    );
+
+    const error =
+        query.get("error") ||
+        hash.get("error") ||
+        query.get("error_code") ||
+        hash.get("error_code") ||
+        query.get("error_description") ||
+        hash.get("error_description");
+
+    if (error) {
+        document.getElementById("status").textContent = "!";
+        document.getElementById("status").style.color = "#B45309";
+
+        document.getElementById("titolo").textContent =
+            "Conferma non riuscita";
+
+        document.getElementById("messaggio").textContent =
+            "Il collegamento potrebbe essere scaduto, non valido o già utilizzato.";
+
+        document.getElementById("istruzioni").textContent =
+            "Torna in ParkAssist e prova ad effettuare il login.";
+    }
+
+    // Rimuove eventuali parametri e token dall'indirizzo.
+    window.history.replaceState(
+        null, "", window.location.pathname
+    );
+</script>
+
+</body>
+</html>
